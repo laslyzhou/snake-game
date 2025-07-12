@@ -224,3 +224,31 @@
     font-size: 1.5rem;
   }
 }
+
+/* 调试面板样式 */
+.debug-panel {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: rgba(0, 0, 0, 0.9);
+  color: #00ff00;
+  padding: 15px;
+  border-radius: 10px;
+  font-family: 'Courier New', monospace;
+  font-size: 12px;
+  max-width: 250px;
+  z-index: 1000;
+  border: 1px solid #00ff00;
+  box-shadow: 0 0 10px rgba(0, 255, 0, 0.3);
+}
+
+.debug-panel h3 {
+  margin: 0 0 10px 0;
+  color: #ffff00;
+  font-size: 14px;
+}
+
+.debug-panel div {
+  margin: 2px 0;
+  line-height: 1.4;
+}

@@ -77,8 +77,20 @@ function App() {
       head.x += prevState.direction.x;
       head.y += prevState.direction.y;
 
+      // 调试日志
+      if (process.env.NODE_ENV === 'development') {
+        console.log('🐍 蛇移动:', {
+          direction: prevState.direction,
+          newHead: head,
+          score: prevState.score
+        });
+      }
+
       // 检查碰撞
       if (checkCollision(head)) {
+        if (process.env.NODE_ENV === 'development') {
+          console.log('💥 游戏结束 - 碰撞检测');
+        }
         return { ...prevState, gameOver: true };
       }
 
@@ -88,6 +100,9 @@ function App() {
       if (head.x === prevState.food.x && head.y === prevState.food.y) {
         // 吃到食物，生成新的食物，增加分数
         const newFood = generateFood();
+        if (process.env.NODE_ENV === 'development') {
+          console.log('🍎 吃到食物! 新分数:', prevState.score + 10);
+        }
         return {
           ...prevState,
           snake: newSnake,
@@ -111,9 +126,22 @@ function App() {
     
     if (newDirection) {
       event.preventDefault();
+      
+      // 调试日志
+      if (process.env.NODE_ENV === 'development') {
+        console.log('⌨️ 按键事件:', {
+          key: event.key,
+          newDirection,
+          timestamp: new Date().toISOString()
+        });
+      }
+      
       setGameState(prevState => {
         // 防止反向移动
         if (prevState.direction.x === -newDirection.x && prevState.direction.y === -newDirection.y) {
+          if (process.env.NODE_ENV === 'development') {
+            console.log('⚠️ 阻止反向移动');
+          }
           return prevState;
         }
         return { ...prevState, direction: newDirection, gameStarted: true };
@@ -212,6 +240,19 @@ function App() {
         {!gameState.gameStarted && !gameState.gameOver && (
           <div className="start-screen">
             <h2>按任意方向键开始游戏</h2>
+          </div>
+        )}
+
+        {/* 调试面板 - 仅在开发环境显示 */}
+        {process.env.NODE_ENV === 'development' && (
+          <div className="debug-panel">
+            <h3>🐛 调试信息</h3>
+            <div>游戏状态: {gameState.gameStarted ? '进行中' : gameState.gameOver ? '结束' : '未开始'}</div>
+            <div>蛇长度: {gameState.snake.length}</div>
+            <div>蛇头位置: ({gameState.snake[0]?.x}, {gameState.snake[0]?.y})</div>
+            <div>食物位置: ({gameState.food.x}, {gameState.food.y})</div>
+            <div>当前方向: ({gameState.direction.x}, {gameState.direction.y})</div>
+            <div>分数: {gameState.score}</div>
           </div>
         )}
       </div>
