@@ -24,6 +24,8 @@
     "test:coverage": "react-scripts test --coverage --watchAll=false",
     "test:e2e": "cypress run",
     "test:e2e:open": "cypress open",
+    "lint": "eslint src --ext .ts,.tsx --fix",
+    "lint:check": "eslint src --ext .ts,.tsx",
     "eject": "react-scripts eject"
   },
   "eslintConfig": {
